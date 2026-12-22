@@ -49,6 +49,10 @@ select{font:inherit;border-radius:14px;border:1px solid #e3ccd9;background:#fffa
 #report{display:none}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #bbb;padding:5px;text-align:right}
 @media print{body{background:#fff;padding:0}header,main{display:none!important}#report{display:block!important;padding:10px}}
+.art{width:100%;max-width:340px;display:block;margin:auto}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.pick button{background:#fbf1f6;color:var(--ink);flex-direction:column;padding:8px 2px;font-size:12px;border:2px solid transparent}.pick button[aria-pressed=true]{border-color:var(--plum)}
+.strips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px}.strips b{display:block;font-size:14px}
+details summary{cursor:pointer;font-weight:600;color:var(--plum);padding:8px 0}
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap"></head><body>
@@ -62,16 +66,19 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <label>أيام النزول<input type="number" id="sPer" value="5" min="2" max="10"></label>
 <p><button id="start">ابدئي</button></p></section>
 <div id="app" hidden><div class="col">
-<section class="card center"><div class="ring" id="ring"><div class="in"><span>يوم الدورة</span><span class="big" id="day"></span><b id="phase"></b></div><div class="mark" id="mark"></div></div><p id="tip"></p></section>
+<section class="card center"><div class="ring" id="ring"><div class="in"><span>يوم الدورة</span><span class="big" id="day"></span><b id="phase"></b></div><div class="mark" id="mark"></div></div><svg class="art" id="flower" viewBox="0 0 120 110" style="max-width:130px" role="img" aria-label="زهرة المرحلة"></svg><p id="tip"></p></section>
 <div class="stats"><div class="stat wide"><i class="ic" style="background:#f0c34a"></i>أيام الخصوبة<b id="win"></b><small>الأيام اللي ممكن تسبب حمل، لأن الحيامن تعيش لحد 5 أيام</small></div><div class="stat wide"><i class="ic" style="background:#0f6b3a"></i>الإباضة المتوقعة<b id="ovu"></b><small>خروج البويضة من المبيض، والبويضة تعيش بعد خروجها من 12 إلى 24 ساعة</small></div><div class="stat"><i class="ic" style="background:#e8838f"></i>الدورة الجاية<b id="nxt"></b></div><div class="stat"><i class="ic" style="background:#9c3d72"></i>طول الدورة<b id="len"></b></div></div>
 </div><div class="col">
+<section class="card center"><h2>وين البويضة هسه؟</h2><svg class="art" id="egg" viewBox="0 0 320 210" role="img" aria-label="رسم الرحم والمبيضين"></svg><p id="eggTxt" style="margin:8px 0 0"></p><p class="note">رسم توضيحي مبسط.</p></section>
 <section class="card"><div class="row" style="align-items:center;margin-bottom:10px"><button class="soft" id="prev">‹ السابق</button><h2 class="center" id="month"></h2><button class="soft" id="next">التالي ›</button></div>
 <div class="cal" id="cal"></div>
 <div class="leg"><span><i style="background:#f6c9cd"></i>دورة</span><span><i style="background:#ffe6a0"></i>خصوبة</span><span><i style="background:#bde8cb"></i>ذروة</span><span><i style="background:#0f6b3a"></i>إباضة</span></div></section>
 <section class="card"><h2>علامات اليوم</h2>
 <div class="row" style="margin-bottom:12px"><button class="soft" id="folic"></button></div>
+<div class="pick" id="pick"><button type="button" data-m="dry" aria-pressed="false"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M8 24h24M12 17h16M14 31h12" stroke="#b9a3ae" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/></svg>جافة</button><button type="button" data-m="sticky" aria-pressed="false"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M9 28q3-12 9-7t9-6q7 9 1 15t-19-2z" fill="#e8d9b8"/></svg>لزجة</button><button type="button" data-m="cream" aria-pressed="false"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M7 26q0-12 13-12t13 12q-13 9-26 0z" fill="#f4eee2" stroke="#d6c9ac"/></svg>كريمية</button><button type="button" data-m="egg" aria-pressed="false"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M8 8q12 4 12 12t12 12" stroke="#8fd0ea" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="8" cy="8" r="6" fill="#bfe6f5"/><circle cx="32" cy="32" r="6" fill="#bfe6f5"/></svg>مطاطية</button></div>
 <label>الإفرازات<select id="muc"><option value="">لم أسجل</option><option value="dry">جافة</option><option value="sticky">لزجة</option><option value="cream">كريمية</option><option value="egg">مطاطية شفافة مثل بياض البيض</option></select></label>
 <label>شريط فحص الإباضة<select id="lhs"><option value="">ما فحصت</option><option value="neg">سلبي</option><option value="pos">إيجابي</option></select></label>
+<details><summary>شلون أقرأ شريط الإباضة؟</summary><div class="strips" dir="ltr"><div dir="rtl"><svg direction="ltr" viewBox="0 0 100 36" width="100%" aria-hidden="true"><rect x="1" y="3" width="98" height="30" rx="7" fill="#fff" stroke="#d9c3d0"/><rect x="52" y="6" width="5" height="24" fill="#b3264f" opacity="0.25"/><rect x="28" y="6" width="5" height="24" fill="#b3264f" opacity=".85"/><text x="54" y="35" font-size="0">T</text></svg><b>سلبي</b>خط الفحص (T) أفتح</div><div dir="rtl"><svg direction="ltr" viewBox="0 0 100 36" width="100%" aria-hidden="true"><rect x="1" y="3" width="98" height="30" rx="7" fill="#fff" stroke="#d9c3d0"/><rect x="28" y="6" width="5" height="24" fill="#b3264f" opacity=".85"/><text x="54" y="35" font-size="0">T</text></svg><b>سلبي</b>ماكو خط فحص</div><div dir="rtl"><svg direction="ltr" viewBox="0 0 100 36" width="100%" aria-hidden="true"><rect x="1" y="3" width="98" height="30" rx="7" fill="#fff" stroke="#d9c3d0"/><rect x="52" y="6" width="5" height="24" fill="#b3264f" opacity="0.95"/><rect x="28" y="6" width="5" height="24" fill="#b3264f" opacity=".85"/><text x="54" y="35" font-size="0">T</text></svg><b>إيجابي ✔</b>T بنفس غمق C أو أغمق</div></div><p class="note">بكل رسمة: الخط اليسار هو السيطرة (C) واليمين هو الفحص (T). إذا ما طلع خط C فالفحص باطل. اتبعي تعليمات العلبة، لأن ترتيب الخطوط يختلف.</p></details>
 <label>حرارة الصبح °C (قبل لا تكومين من الفراش)<input id="temp" type="number" step="0.01" min="35" max="39" inputmode="decimal"></label>
 <div class="chips" id="sym"></div>
 <div class="row"><button id="saveDay">حفظ علامات اليوم</button></div>
@@ -86,6 +93,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </div></div>
 <div id="preg" hidden style="display:grid;gap:14px">
 <section class="card center"><h2>مبروك 🤍</h2><p>عمر الحمل التقريبي</p><p style="font-size:30px;font-weight:800;margin:0" id="weeks"></p><p>موعد الولادة المتوقع<br><b id="edd"></b></p><p class="note">تقدير من أول يوم لآخر دورة. السونار يحدده أدق.</p></section>
+<section class="card center"><h2>شكد حجم الجنين؟</h2><div id="fruit" style="font-size:72px;line-height:1.3"></div><p id="fruitTxt" style="margin:0"></p><p class="note">تشبيه تقريبي، وكل حمل يختلف.</p></section>
 <section class="card"><h2>هسه شنو أسوي؟</h2><ul><li>احجزي عند طبيبة نسائية وتوليد.</li><li>استمري على حامض الفوليك.</li><li>لا تاخذين أي دواء أو أعشاب بدون ما تسألين الطبيبة.</li><li>ابتعدي عن التدخين ودخانه.</li></ul></section>
 <section class="card"><h2>مواعيد المتابعة المعتادة</h2><ul id="visits"></ul><p class="note">طبيبتج تحدد المواعيد الفعلية.</p></section>
 <section class="card"><div class="warn">روحي للطوارئ فوراً إذا صار نزيف، أو ألم شديد بالبطن أو بجهة وحدة، أو ألم بالكتف، أو دوخة وإغماء.</div></section>
@@ -120,12 +128,32 @@ function signs(t){const c=cycle(t)||cycle(num(S.starts.at(-1))),v=S.log[iso(t)]|
  const xs=T.map(x=>x[1]),lo=Math.min(...xs)-.1,hi=Math.max(...xs)+.1,pt=T.map(([n,x])=>[30+(n-c.start)/(c.L-1)*280,110-(x-lo)/(hi-lo)*95]);
  $('chart').innerHTML=`<p class="note">منحنى الحرارة لهذه الدورة</p><svg direction="ltr" viewBox="0 0 320 130" width="100%" role="img" aria-label="منحنى حرارة الصبح"><polyline fill="none" stroke="#9c3d72" stroke-width="2.5" points="${pt.map(p=>p.join(',')).join(' ')}"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#6d2451"/>`).join('')}<text x="0" y="18" font-size="10">${hi.toFixed(1)}</text><text x="0" y="112" font-size="10">${lo.toFixed(1)}</text></svg>`}
 function fill(t){const d=iso(t);if(shown===d)return;shown=d;const v=S.log[d]||{};$('muc').value=v.m||'';$('lhs').value=v.lh||'';$('temp').value=v.t||'';for(const b of $('sym').querySelectorAll('input'))b.checked=(v.sy||[]).includes(b.value)}
+function mark(){for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.m===$('muc').value)}
+function art(t){const c=cycle(t)||cycle(num(S.starts.at(-1))),k=kind(t),d=t-c.start+1,late=t>=num(S.starts.at(-1))+length();
+ const open=late?.6:k==='o'?1:k==='k'?.85:k==='f'?.65:k==='p'?.15:t<c.from?.4:.55,col=k==='p'?'#e8838f':k==='o'?'#d63f7f':k==='k'||k==='f'?'#ee77a8':'#dca6c4';
+ let h='<path d="M60 68V106" stroke="#4f9d6a" stroke-width="5" stroke-linecap="round"/><path d="M60 94q-22 2-28-14 20-2 28 14M60 88q20 0 26-14-19-2-26 14" fill="#6dbb86"/>';
+ const n=7,spread=25+open*335;
+ for(let i=0;i<n;i++){const a=-spread/2+spread*i/(open>.9?n:n-1);h+=`<ellipse cx="60" cy="${50-18*(.6+open*.4)}" rx="${8+open*5}" ry="${19+open*3}" fill="${col}" opacity=".88" transform="rotate(${a} 60 52)"/>`}
+ $('flower').innerHTML=h+`<circle cx="60" cy="52" r="${4+open*8}" fill="#e6b655"/>`;
+ const diff=t-c.ov;let x,y,r=7,txt;
+ if(!late&&d<=S.per){x=160;y=135;r=0;txt='أيام الدورة: بطانة الرحم تنزل، وبويضة جديدة تبدي تنضج بالمبيض.'}
+ else if(!late&&diff<0){x=58;y=118;r=4+6*Math.min(1,(d-1)/(c.ov-c.start));txt='البويضة بعدها تنضج داخل المبيض.'}
+ else if(!late&&diff===0){x=66;y=70;r=9;txt='يوم الإباضة المتوقع: البويضة طلعت وصارت بقناة فالوب.'}
+ else if(!late&&diff<=5){x=66+diff*14;y=70-Math.sin(diff/5*3.14)*14;txt=diff<2?'البويضة بالقناة. إذا ما تلقحت خلال يوم تقريباً تنتهي.':'إذا تلقحت، فهي تمشي باتجاه الرحم.'}
+ else{x=160;y=105;r=5;txt='بطانة الرحم مهيأة. إذا ما صار حمل تنزل وتبدي دورة جديدة.'}
+ const lining=!late&&d<=S.per?5:diff>0||late?16:9,tube='M115 82C95 45 55 45 45 85';
+ $('egg').innerHTML=`<path d="${tube}" fill="none" stroke="#e79ab8" stroke-width="12" stroke-linecap="round"/><path d="M205 82C225 45 265 45 275 85" fill="none" stroke="#e79ab8" stroke-width="12" stroke-linecap="round"/><path d="M110 72Q160 55 210 72Q212 130 178 158V192H142V158Q108 130 110 72Z" fill="#f4bfd2" stroke="#c4618c" stroke-width="3"/><path d="M135 90Q160 82 185 90Q180 125 160 145Q140 125 135 90Z" fill="#fde9f0" stroke="#d9688a" stroke-width="${lining}" stroke-linejoin="round"/><ellipse cx="52" cy="118" rx="28" ry="21" fill="#f7d9a0" stroke="#c99a3f" stroke-width="2"/><ellipse cx="268" cy="118" rx="28" ry="21" fill="#f7d9a0" stroke="#c99a3f" stroke-width="2"/>${r?`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#6d2451" stroke-width="3"/>`:''}<g font-size="12" fill="#6d2451" text-anchor="middle"><text x="52" y="156">المبيض</text><text x="160" y="207">الرحم</text><text x="70" y="38">قناة فالوب</text></g>`;
+ $('eggTxt').textContent=txt}
+for(const b of $('pick').children)b.onclick=()=>{$('muc').value=$('muc').value===b.dataset.m?'':b.dataset.m;mark()};
+$('muc').onchange=mark;
 function draw(){
  $('setup').hidden=!!S;$('app').hidden=!S||!!S.preg;$('preg').hidden=!S||!S.preg;if(!S)return;
  S.log=S.log||{};
  if(S.preg){const lmp=num(S.preg),days=today()-lmp;$('weeks').textContent=`${Math.floor(days/7)} أسبوع و ${days%7} يوم`;$('edd').textContent=fmt(lmp+280+(length()-28));
+  const wk=Math.floor(days/7),F=[[0,'✨','بعده صغير جداً ما ينشاف'],[4,'🌱','بحجم بذرة صغيرة'],[6,'🫘','بحجم حبة عدس'],[8,'🫐','بحجم حبة توت'],[10,'🍓','بحجم فراولة'],[12,'🍋','بحجم ليمونة صغيرة'],[16,'🥑','بحجم أفوكادو'],[20,'🍌','بطول موزة تقريباً'],[24,'🌽','بطول عرنوص ذرة'],[28,'🍆','بحجم باذنجانة كبيرة'],[32,'🥥','بوزن جوزة هند كبيرة'],[36,'🍈','بحجم شمام'],[39,'🍉','بحجم رقية صغيرة']].filter(x=>x[0]<=wk).at(-1);
+  $('fruit').textContent=F[1];$('fruitTxt').textContent=`الأسبوع ${wk}: ${F[2]}`;
   $('visits').innerHTML=[['أول زيارة وسونار',8],['سونار الأسابيع الأولى',11],['سونار فحص تكوين الجنين',18],['فحص سكر الحمل',24],['متابعة أقرب قبل الولادة',36]].map(([n,w])=>`<li>${n}: من ${fmt(lmp+w*7)} (الأسبوع ${w})</li>`).join('');return}
- fill(today());signs(today());
+ fill(today());signs(today());mark();art(today());
  const t=today(),L=length(),last=num(S.starts.at(-1)),late=t-(last+L);
  let c=cycle(t)||cycle(last);
  if(late>=0){c={start:last,L,ov:last+L-15,from:last+L-20,to:last+L-15,next:last+L}}

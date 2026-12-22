@@ -84,7 +84,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);padding:8px 0}
 <div class="row"><button id="saveDay">حفظ علامات اليوم</button></div>
 <p class="hint" id="sign" hidden></p><div id="chart"></div></section>
 <section class="card"><h2>فحص الحمل</h2><p class="note">إذا طلع الفحص إيجابي، البرنامج يتحول لمتابعة الحمل.</p><div class="row"><button class="soft" id="pregOn">فحص الحمل طلع إيجابي</button></div></section>
-<section class="card"><h2>بدأت دورة جديدة؟</h2><div class="row"><input class="date" id="nDate" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" aria-label="تاريخ أول يوم"><button id="add">سجّليها</button></div><p id="hist"></p><button class="soft" id="undo">حذف آخر تسجيل</button></section>
+<section class="card"><h2>بدأت دورة جديدة؟</h2><div class="row"><input class="date" id="nDate" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" aria-label="تاريخ أول يوم"><button id="add">سجّليها</button></div><p id="hist"></p><div class="row"><button class="soft" id="undo">حذف آخر تسجيل</button><button class="soft" id="reset">التسجيل من جديد</button></div></section>
 <section class="card"><h2>تذكيرات ونسخة احتياطية</h2>
 <p>التذكيرات تنضاف لتقويم التلفون وتشتغل حتى لو البرنامج مسدود.</p>
 <div class="row"><button id="ics">إضافة التذكيرات</button><button class="soft" id="save">حفظ نسخة</button><label class="file soft">استرجاع<input type="file" id="load" accept=".json" hidden></label></div></section>
@@ -182,6 +182,7 @@ const read=id=>{const m=$(id).value.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)ret
 for(const id of['sDate','nDate'])$(id).oninput=e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;const x=e.target.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').slice(0,8);e.target.value=[x.slice(0,2),x.slice(2,4),x.slice(4)].filter(Boolean).join('/')};
 $('start').onclick=()=>{const d=read('sDate'),len=+$('sLen').value,per=+$('sPer').value;if(!d||num(d)>today()||len<21||len>40||per<2||per>10)return alert('تأكدي من التاريخ والأرقام');S={starts:[d],len,per,lh:[],folic:[],log:{}};persist();draw()};
 $('add').onclick=()=>{const d=read('nDate');if(!d||num(d)>today()||S.starts.includes(d))return alert('اختاري تاريخ صحيح');S.starts.push(d);S.starts.sort();$('nDate').value='';view=null;persist();draw()};
+$('reset').onclick=()=>{if(!confirm('راح تنمسح كل التسجيلات وتبدين من جديد. متأكدة؟'))return;S=null;view=null;shown='';try{localStorage.removeItem(KEY)}catch(e){}$('sDate').value='';draw();scrollTo(0,0)};
 $('undo').onclick=()=>{if(!confirm('حذف آخر دورة مسجلة؟'))return;S.starts.pop();if(!S.starts.length){S=null;try{localStorage.removeItem(KEY)}catch(e){}}else persist();draw()};
 $('folic').onclick=()=>{const d=iso(today());S.folic=S.folic.includes(d)?S.folic.filter(x=>x!=d):[...S.folic,d];persist();draw()};
 $('saveDay').onclick=()=>{const d=iso(today()),t=$('temp').value?+$('temp').value:0;if(t&&(t<35||t>39))return alert('تأكدي من الحرارة');

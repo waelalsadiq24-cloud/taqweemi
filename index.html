@@ -18,7 +18,7 @@ button,.file{border:0;background:#7a2e5c;color:#fff;cursor:pointer;display:inlin
 .ring div{width:172px;height:172px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .big{font-size:52px;font-weight:800;line-height:1.1}.center{text-align:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:#f8eef4;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:20px}
+.stat{background:#f8eef4;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:20px}.stat small{display:block;font-size:13px;color:#6f5766;margin-top:4px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .cal span{border-radius:10px;padding:8px 0;background:#f7f2f5}.cal small{font-size:11px;color:#806b78}
 .cal .p{background:#f6c9cd}.cal .f{background:#ffe6a0}.cal .k{background:#bde8cb}.cal .o{background:#0f6b3a;color:#fff;font-weight:700}
@@ -38,7 +38,7 @@ button,.file{border:0;background:#7a2e5c;color:#fff;cursor:pointer;display:inlin
 <p><button id="start">ابدئي</button></p></section>
 <div id="app" hidden>
 <section class="card center"><div class="ring" id="ring"><div><span>يوم الدورة</span><span class="big" id="day"></span><b id="phase"></b></div></div><p id="tip"></p></section>
-<div class="two"><div class="stat">أيام الخصوبة<b id="win"></b></div><div class="stat">الإباضة المتوقعة<b id="ovu"></b></div><div class="stat">الدورة الجاية<b id="nxt"></b></div><div class="stat">طول الدورة المعتمد<b id="len"></b></div></div>
+<div class="two"><div class="stat">أيام الخصوبة<b id="win"></b><small>الأيام اللي ممكن تسبب حمل، لأن الحيامن تعيش لحد 5 أيام</small></div><div class="stat">الإباضة المتوقعة<b id="ovu"></b><small>خروج البويضة من المبيض، وتعيش 12–24 ساعة</small></div><div class="stat">الدورة الجاية<b id="nxt"></b></div><div class="stat">طول الدورة المعتمد<b id="len"></b></div></div>
 <section class="card"><div class="row" style="align-items:center;margin-bottom:10px"><button class="soft" id="prev">‹ السابق</button><h2 class="center" id="month"></h2><button class="soft" id="next">التالي ›</button></div>
 <div class="cal" id="cal"></div>
 <div class="leg"><span><i style="background:#f6c9cd"></i>دورة</span><span><i style="background:#ffe6a0"></i>خصوبة</span><span><i style="background:#bde8cb"></i>ذروة</span><span><i style="background:#0f6b3a"></i>إباضة</span></div></section>

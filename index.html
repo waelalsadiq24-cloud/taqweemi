@@ -43,6 +43,12 @@ label{display:block;margin-bottom:12px;font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
 .date{direction:ltr;text-align:center}
 .note{font-size:13px;color:var(--mut)}
+select{font:inherit;border-radius:14px;border:1px solid #e3ccd9;background:#fffafd;padding:10px;min-height:46px;width:100%;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips label{margin:0;background:#f7ebf2;border-radius:99px;padding:6px 12px;font-weight:400}
+.hint{background:#eaf7ef;border-radius:14px;padding:10px 14px}.warn{border:2px solid #b3261e;border-radius:14px;padding:10px 14px;color:#8a1c16}
+#report{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #bbb;padding:5px;text-align:right}
+@media print{body{background:#fff;padding:0}header,main{display:none!important}#report{display:block!important;padding:10px}}
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap"></head><body>
@@ -62,13 +68,29 @@ label{display:block;margin-bottom:12px;font-weight:600}
 <section class="card"><div class="row" style="align-items:center;margin-bottom:10px"><button class="soft" id="prev">‹ السابق</button><h2 class="center" id="month"></h2><button class="soft" id="next">التالي ›</button></div>
 <div class="cal" id="cal"></div>
 <div class="leg"><span><i style="background:#f6c9cd"></i>دورة</span><span><i style="background:#ffe6a0"></i>خصوبة</span><span><i style="background:#bde8cb"></i>ذروة</span><span><i style="background:#0f6b3a"></i>إباضة</span></div></section>
-<section class="card"><h2>اليوم</h2><div class="row"><button class="soft" id="folic"></button><button class="soft" id="lh">شريط الإباضة طلع إيجابي</button></div></section>
+<section class="card"><h2>علامات اليوم</h2>
+<div class="row" style="margin-bottom:12px"><button class="soft" id="folic"></button></div>
+<label>الإفرازات<select id="muc"><option value="">لم أسجل</option><option value="dry">جافة</option><option value="sticky">لزجة</option><option value="cream">كريمية</option><option value="egg">مطاطية شفافة مثل بياض البيض</option></select></label>
+<label>شريط فحص الإباضة<select id="lhs"><option value="">ما فحصت</option><option value="neg">سلبي</option><option value="pos">إيجابي</option></select></label>
+<label>حرارة الصبح °C (قبل لا تكومين من الفراش)<input id="temp" type="number" step="0.01" min="35" max="39" inputmode="decimal"></label>
+<div class="chips" id="sym"></div>
+<div class="row"><button id="saveDay">حفظ علامات اليوم</button></div>
+<p class="hint" id="sign" hidden></p><div id="chart"></div></section>
+<section class="card"><h2>فحص الحمل</h2><p class="note">إذا طلع الفحص إيجابي، البرنامج يتحول لمتابعة الحمل.</p><div class="row"><button class="soft" id="pregOn">فحص الحمل طلع إيجابي</button></div></section>
 <section class="card"><h2>بدأت دورة جديدة؟</h2><div class="row"><input class="date" id="nDate" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" aria-label="تاريخ أول يوم"><button id="add">سجّليها</button></div><p id="hist"></p><button class="soft" id="undo">حذف آخر تسجيل</button></section>
 <section class="card"><h2>تذكيرات ونسخة احتياطية</h2>
 <p>التذكيرات تنضاف لتقويم التلفون وتشتغل حتى لو البرنامج مسدود.</p>
 <div class="row"><button id="ics">إضافة التذكيرات</button><button class="soft" id="save">حفظ نسخة</button><label class="file soft">استرجاع<input type="file" id="load" accept=".json" hidden></label></div></section>
+<section class="card"><h2>تقرير للطبيبة</h2><p class="note">تواريخ الدورات والعلامات المسجلة. من شاشة الطباعة تگدرين تختارين «حفظ PDF».</p><div class="row"><button id="print">طباعة التقرير</button></div></section>
 <section class="card"><h2>مهم</h2><p>الأيام تقديرية وما تضمن الحمل، وما تنفع كوسيلة لمنع الحمل. شريط الإباضة أدق من الحساب. راجعي طبيبة إذا مرت سنة محاولة بدون حمل، أو صارت الدورة غير منتظمة، أو أكو ألم شديد. بياناتج تبقى على هذا الجهاز بس.</p></section>
-</div></div></main>
+</div></div>
+<div id="preg" hidden style="display:grid;gap:14px">
+<section class="card center"><h2>مبروك 🤍</h2><p>عمر الحمل التقريبي</p><p style="font-size:30px;font-weight:800;margin:0" id="weeks"></p><p>موعد الولادة المتوقع<br><b id="edd"></b></p><p class="note">تقدير من أول يوم لآخر دورة. السونار يحدده أدق.</p></section>
+<section class="card"><h2>هسه شنو أسوي؟</h2><ul><li>احجزي عند طبيبة نسائية وتوليد.</li><li>استمري على حامض الفوليك.</li><li>لا تاخذين أي دواء أو أعشاب بدون ما تسألين الطبيبة.</li><li>ابتعدي عن التدخين ودخانه.</li></ul></section>
+<section class="card"><h2>مواعيد المتابعة المعتادة</h2><ul id="visits"></ul><p class="note">طبيبتج تحدد المواعيد الفعلية.</p></section>
+<section class="card"><div class="warn">روحي للطوارئ فوراً إذا صار نزيف، أو ألم شديد بالبطن أو بجهة وحدة، أو ألم بالكتف، أو دوخة وإغماء.</div></section>
+<section class="card"><div class="row"><button class="soft" id="pregOff">إنهاء وضع الحمل</button></div></section>
+</div></main><div id="report"></div>
 <script>
 const $=id=>document.getElementById(id),KEY='taqweemi',DAY=864e5;
 const num=s=>Date.UTC(...s.split('-').map((v,i)=>i==1?v-1:+v))/DAY;
@@ -84,8 +106,26 @@ function cycle(n){const L=length(),last=num(S.starts.at(-1));let start=last;
  let ov=start+L-15;const lh=(S.lh||[]).map(num).find(d=>d>=start&&d<start+L);if(lh!==undefined)ov=lh+1;
  return{start,L,ov,from:ov-5,to:ov,next:start+L}}
 function kind(n){const c=cycle(n);if(!c)return'';if(n-c.start<S.per)return'p';if(n==c.ov)return'o';if(n>=c.ov-2&&n<=c.to)return'k';if(n>=c.from&&n<=c.to)return'f';return''}
+const SY={cramp:'مغص',breast:'ألم بالثدي',head:'صداع',tired:'تعب',nausea:'غثيان',spot:'تنقيط دم',side:'ألم بجهة المبيض'};
+const MU={dry:'جافة',sticky:'لزجة',cream:'كريمية',egg:'مطاطية شفافة'},LH={neg:'سلبي',pos:'إيجابي'};
+$('sym').innerHTML=Object.entries(SY).map(([k,v])=>`<label><input type="checkbox" value="${k}" style="width:auto;min-height:0"> ${v}</label>`).join('');
+let shown='';
+function temps(c,t){return Object.entries(S.log).map(([d,v])=>[num(d),v.t]).filter(([n,x])=>x&&n>=c.start&&n<=t).sort((a,b)=>a[0]-b[0])}
+function signs(t){const c=cycle(t)||cycle(num(S.starts.at(-1))),v=S.log[iso(t)]||{},T=temps(c,t);let msg=[];
+ if(v.m==='egg')msg.push('الإفرازات تدل على خصوبة عالية. اليوم وقت مناسب.');
+ if(v.lh==='pos')msg.push('الشريط إيجابي: الإباضة غالباً خلال يوم إلى يوم ونص. اليوم وباچر أهم وقت.');
+ for(let i=6;i+2<T.length;i++){const base=Math.max(...T.slice(i-6,i).map(x=>x[1]));if([0,1,2].every(k=>T[i+k][1]>=base+0.2-1e-9)){msg.push(`الحرارة ارتفعت ثلاث قراءات، فالإباضة صارت على الأغلب حوالي ${fmt(T[i][0]-1)}.`);break}}
+ $('sign').textContent=msg.join(' ');$('sign').hidden=!msg.length;
+ if(T.length<2){$('chart').innerHTML='';return}
+ const xs=T.map(x=>x[1]),lo=Math.min(...xs)-.1,hi=Math.max(...xs)+.1,pt=T.map(([n,x])=>[30+(n-c.start)/(c.L-1)*280,110-(x-lo)/(hi-lo)*95]);
+ $('chart').innerHTML=`<p class="note">منحنى الحرارة لهذه الدورة</p><svg direction="ltr" viewBox="0 0 320 130" width="100%" role="img" aria-label="منحنى حرارة الصبح"><polyline fill="none" stroke="#9c3d72" stroke-width="2.5" points="${pt.map(p=>p.join(',')).join(' ')}"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#6d2451"/>`).join('')}<text x="0" y="18" font-size="10">${hi.toFixed(1)}</text><text x="0" y="112" font-size="10">${lo.toFixed(1)}</text></svg>`}
+function fill(t){const d=iso(t);if(shown===d)return;shown=d;const v=S.log[d]||{};$('muc').value=v.m||'';$('lhs').value=v.lh||'';$('temp').value=v.t||'';for(const b of $('sym').querySelectorAll('input'))b.checked=(v.sy||[]).includes(b.value)}
 function draw(){
- $('setup').hidden=!!S;$('app').hidden=!S;if(!S)return;
+ $('setup').hidden=!!S;$('app').hidden=!S||!!S.preg;$('preg').hidden=!S||!S.preg;if(!S)return;
+ S.log=S.log||{};
+ if(S.preg){const lmp=num(S.preg),days=today()-lmp;$('weeks').textContent=`${Math.floor(days/7)} أسبوع و ${days%7} يوم`;$('edd').textContent=fmt(lmp+280+(length()-28));
+  $('visits').innerHTML=[['أول زيارة وسونار',8],['سونار الأسابيع الأولى',11],['سونار فحص تكوين الجنين',18],['فحص سكر الحمل',24],['متابعة أقرب قبل الولادة',36]].map(([n,w])=>`<li>${n}: من ${fmt(lmp+w*7)} (الأسبوع ${w})</li>`).join('');return}
+ fill(today());signs(today());
  const t=today(),L=length(),last=num(S.starts.at(-1)),late=t-(last+L);
  let c=cycle(t)||cycle(last);
  if(late>=0){c={start:last,L,ov:last+L-15,from:last+L-20,to:last+L-15,next:last+L}}
@@ -112,11 +152,20 @@ function draw(){
 }
 const read=id=>{const m=$(id).value.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)return'';const d=`${m[3]}-${m[2]}-${m[1]}`;return iso(num(d))===d?d:''};
 for(const id of['sDate','nDate'])$(id).oninput=e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;const x=e.target.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').slice(0,8);e.target.value=[x.slice(0,2),x.slice(2,4),x.slice(4)].filter(Boolean).join('/')};
-$('start').onclick=()=>{const d=read('sDate'),len=+$('sLen').value,per=+$('sPer').value;if(!d||num(d)>today()||len<21||len>40||per<2||per>10)return alert('تأكدي من التاريخ والأرقام');S={starts:[d],len,per,lh:[],folic:[]};persist();draw()};
+$('start').onclick=()=>{const d=read('sDate'),len=+$('sLen').value,per=+$('sPer').value;if(!d||num(d)>today()||len<21||len>40||per<2||per>10)return alert('تأكدي من التاريخ والأرقام');S={starts:[d],len,per,lh:[],folic:[],log:{}};persist();draw()};
 $('add').onclick=()=>{const d=read('nDate');if(!d||num(d)>today()||S.starts.includes(d))return alert('اختاري تاريخ صحيح');S.starts.push(d);S.starts.sort();$('nDate').value='';view=null;persist();draw()};
 $('undo').onclick=()=>{if(!confirm('حذف آخر دورة مسجلة؟'))return;S.starts.pop();if(!S.starts.length){S=null;try{localStorage.removeItem(KEY)}catch(e){}}else persist();draw()};
 $('folic').onclick=()=>{const d=iso(today());S.folic=S.folic.includes(d)?S.folic.filter(x=>x!=d):[...S.folic,d];persist();draw()};
-$('lh').onclick=()=>{if(!confirm('تسجيل شريط إيجابي اليوم؟ (إذا مسجل، راح ينحذف)'))return;const d=iso(today());S.lh=S.lh.includes(d)?S.lh.filter(x=>x!=d):[...S.lh,d];persist();draw()};
+$('saveDay').onclick=()=>{const d=iso(today()),t=$('temp').value?+$('temp').value:0;if(t&&(t<35||t>39))return alert('تأكدي من الحرارة');
+ S.log[d]={m:$('muc').value,lh:$('lhs').value,t,sy:[...$('sym').querySelectorAll('input:checked')].map(b=>b.value)};
+ S.lh=(S.lh||[]).filter(x=>x!==d);if($('lhs').value==='pos')S.lh.push(d);persist();draw();alert('انحفظت ✔')};
+$('pregOn').onclick=()=>{if(!confirm('تأكيد: فحص الحمل طلع إيجابي؟'))return;S.preg=S.starts.at(-1);persist();draw();scrollTo(0,0)};
+$('pregOff').onclick=()=>{if(!confirm('الرجوع لمتابعة الدورة؟'))return;delete S.preg;shown='';persist();draw()};
+function report(){if(!S)return;const rows=S.starts.map((d,i)=>`<tr><td>${fmt(num(d))}</td><td>${S.starts[i+1]?num(S.starts[i+1])-num(d)+' يوم':'—'}</td></tr>`).join('');
+ const log=Object.keys(S.log||{}).sort().map(d=>{const v=S.log[d];return`<tr><td>${fmt(num(d))}</td><td>${MU[v.m]||'—'}</td><td>${LH[v.lh]||'—'}</td><td>${v.t||'—'}</td><td>${(v.sy||[]).map(k=>SY[k]).join('، ')||'—'}</td></tr>`}).join('');
+ $('report').innerHTML=`<h2>تقرير متابعة الدورة</h2><p>تاريخ التقرير: ${fmt(today())} — طول الدورة المعتمد: ${length()} يوم${S.preg?' — فحص حمل إيجابي، آخر دورة: '+fmt(num(S.preg)):''}</p><table><tr><th>أول يوم الدورة</th><th>الطول</th></tr>${rows}</table><h2>العلامات المسجلة</h2><table><tr><th>التاريخ</th><th>الإفرازات</th><th>الشريط</th><th>الحرارة</th><th>الأعراض</th></tr>${log||'<tr><td colspan="5">ماكو تسجيلات</td></tr>'}</table>`}
+$('print').onclick=()=>{report();print()};
+
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 function shift(k){const v=new Date((view??today())*DAY);view=Date.UTC(v.getUTCFullYear(),v.getUTCMonth()+k,1)/DAY;draw()}
 function file(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
@@ -124,7 +173,8 @@ $('ics').onclick=()=>{const L=length(),z=n=>iso(n).replaceAll('-','');let c=cycl
  for(let i=0;i<3;i++){const s=c.start+i*L,ov=i?s+L-15:c.ov;for(const [n,title] of [[ov-5,'🌼 بداية الأيام المهمة'],[ov,'✨ يوم مهم'],[s+L,'🌸 موعد متوقع']]){if(n<today())continue;out.push('BEGIN:VEVENT',`UID:${n}-${i}@taqweemi`,`DTSTAMP:${z(today())}T000000Z`,`DTSTART;VALUE=DATE:${z(n)}`,`SUMMARY:${title}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير','TRIGGER:PT9H','END:VALARM','END:VEVENT')}}
  out.push('END:VCALENDAR');file('taqweemi.ics',out.join('\r\n'),'text/calendar')};
 $('save').onclick=()=>file('taqweemi-backup.json',JSON.stringify(S),'application/json');
-$('load').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.starts)||!x.starts.length||!x.starts.every(d=>/^\d{4}-\d\d-\d\d$/.test(d)))throw 0;S={starts:x.starts,len:+x.len||28,per:+x.per||5,lh:x.lh||[],folic:x.folic||[]};persist();draw()}catch(err){alert('الملف غير صالح')}};
+const isDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);
+$('load').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.starts)||!x.starts.length||!x.starts.every(isDate))throw 0;S={starts:x.starts,len:+x.len||28,per:+x.per||5,lh:(x.lh||[]).filter(isDate),folic:(x.folic||[]).filter(isDate),log:{}};for(const[d,v]of Object.entries(x.log||{}))if(isDate(d))S.log[d]={m:MU[v.m]?v.m:'',lh:LH[v.lh]?v.lh:'',t:+v.t>=35&&+v.t<=39?+v.t:0,sy:(v.sy||[]).filter(k=>SY[k])};if(isDate(x.preg))S.preg=x.preg;shown='';persist();draw()}catch(err){alert('الملف غير صالح')}};
 let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('install').hidden=false});
 $('install').onclick=()=>ev&&ev.prompt();addEventListener('appinstalled',()=>$('install').hidden=true);
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تقويمي</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a2e5c">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf5f8;color:#2d1b27;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:40px}
+header{background:#7a2e5c;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:22px}h2{margin:0 0 10px;font-size:18px}
+main{max-width:520px;margin:auto;padding:12px;display:grid;gap:12px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #7a2e5c14}
+button,input,.file{font:inherit;border-radius:12px;padding:10px 14px;min-height:44px}
+input{border:1px solid #d9c3d0;width:100%;background:#fff;color:inherit}
+button,.file{border:0;background:#7a2e5c;color:#fff;cursor:pointer;display:inline-block;text-align:center}
+.soft{background:#f3e6ee;color:#5c1f44}#install{background:#e0b04a;color:#2d1b27}
+.ring{width:210px;height:210px;border-radius:50%;margin:6px auto;display:grid;place-items:center}
+.ring div{width:172px;height:172px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big{font-size:52px;font-weight:800;line-height:1.1}.center{text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#f8eef4;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal span{border-radius:10px;padding:8px 0;background:#f7f2f5}.cal small{font-size:11px;color:#806b78}
+.cal .p{background:#f6c9cd}.cal .f{background:#ffe6a0}.cal .k{background:#bde8cb}.cal .o{background:#0f6b3a;color:#fff;font-weight:700}
+.cal .t{outline:3px solid #7a2e5c}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1>تقويمي 🌸</h1><button id="install" hidden>تثبيت التطبيق</button></header>
+<main>
+<div class="card" id="ios" hidden>للتثبيت على الآيفون: مشاركة ← إضافة إلى الشاشة الرئيسية</div>
+<section class="card" id="setup" hidden><h2>أهلاً بيج</h2>
+<p>أدخلي أول يوم من آخر دورة وطول دورتج.</p>
+<label>أول يوم نزول<input type="date" id="sDate"></label>
+<label>طول الدورة (من أول يوم دورة إلى أول يوم اللي بعدها)<input type="number" id="sLen" value="28" min="21" max="40"></label>
+<label>أيام النزول<input type="number" id="sPer" value="5" min="2" max="10"></label>
+<p><button id="start">ابدئي</button></p></section>
+<div id="app" hidden>
+<section class="card center"><div class="ring" id="ring"><div><span>يوم الدورة</span><span class="big" id="day"></span><b id="phase"></b></div></div><p id="tip"></p></section>
+<div class="two"><div class="stat">أيام الخصوبة<b id="win"></b></div><div class="stat">الإباضة المتوقعة<b id="ovu"></b></div><div class="stat">الدورة الجاية<b id="nxt"></b></div><div class="stat">طول الدورة المعتمد<b id="len"></b></div></div>
+<section class="card"><div class="row" style="align-items:center;margin-bottom:10px"><button class="soft" id="prev">‹ السابق</button><h2 class="center" id="month"></h2><button class="soft" id="next">التالي ›</button></div>
+<div class="cal" id="cal"></div>
+<div class="leg"><span><i style="background:#f6c9cd"></i>دورة</span><span><i style="background:#ffe6a0"></i>خصوبة</span><span><i style="background:#bde8cb"></i>ذروة</span><span><i style="background:#0f6b3a"></i>إباضة</span></div></section>
+<section class="card"><h2>اليوم</h2><div class="row"><button class="soft" id="folic"></button><button class="soft" id="lh">شريط الإباضة طلع إيجابي</button></div></section>
+<section class="card"><h2>بدأت دورة جديدة؟</h2><div class="row"><input type="date" id="nDate"><button id="add">سجّليها</button></div><p id="hist"></p><button class="soft" id="undo">حذف آخر تسجيل</button></section>
+<section class="card"><h2>تذكيرات ونسخة احتياطية</h2>
+<p>التذكيرات تنضاف لتقويم التلفون وتشتغل حتى لو البرنامج مسدود.</p>
+<div class="row"><button id="ics">إضافة التذكيرات</button><button class="soft" id="save">حفظ نسخة</button><label class="file soft">استرجاع<input type="file" id="load" accept=".json" hidden></label></div></section>
+<section class="card"><h2>مهم</h2><p>الأيام تقديرية وما تضمن الحمل، وما تنفع كوسيلة لمنع الحمل. شريط الإباضة أدق من الحساب. راجعي طبيبة إذا مرت سنة محاولة بدون حمل، أو صارت الدورة غير منتظمة، أو أكو ألم شديد. بياناتج تبقى على هذا الجهاز بس.</p></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),KEY='taqweemi',DAY=864e5;
+const num=s=>Date.UTC(...s.split('-').map((v,i)=>i==1?v-1:+v))/DAY;
+const iso=n=>new Date(n*DAY).toISOString().slice(0,10);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY};
+const fmt=n=>new Date(n*DAY).toLocaleDateString('ar-IQ',{day:'numeric',month:'long',timeZone:'UTC'});
+let S=null,view=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function length(){const g=S.starts.slice(1).map((d,i)=>num(d)-num(S.starts[i])).filter(x=>x>=21&&x<=40).slice(-6);return g.length?Math.round(g.reduce((a,b)=>a+b)/g.length):S.len}
+function cycle(n){const L=length(),last=num(S.starts.at(-1));let start=last;
+ if(n<last){const p=S.starts.map(num).filter(d=>d<=n);if(!p.length)return null;start=p.at(-1)}else start=last+Math.floor((n-last)/L)*L;
+ let ov=start+L-15;const lh=(S.lh||[]).map(num).find(d=>d>=start&&d<start+L);if(lh!==undefined)ov=lh+1;
+ return{start,L,ov,from:ov-4,to:ov+1,next:start+L}}
+function kind(n){const c=cycle(n);if(!c)return'';if(n-c.start<S.per)return'p';if(n==c.ov)return'o';if(n>=c.ov-2&&n<=c.to)return'k';if(n>=c.from&&n<=c.to)return'f';return''}
+function draw(){
+ $('setup').hidden=!!S;$('app').hidden=!S;if(!S)return;
+ const t=today(),L=length(),last=num(S.starts.at(-1)),late=t-(last+L);
+ let c=cycle(t)||cycle(last);
+ if(late>=0){c={start:last,L,ov:last+L-15,from:last+L-19,to:last+L-14,next:last+L}}
+ const d=t-c.start+1,k=late>=0?'':kind(t);
+ $('day').textContent=Math.max(d,1);
+ const P={p:['أيام الدورة','ارتاحي واشربي سوائل. استمري على حامض الفوليك.'],f:['بدأت الخصوبة 🌼','العلاقة يوم بعد يوم.'],k:['أيام الذروة 💚','أحسن وقت: كل يوم أو يوم بعد يوم.'],o:['يوم الإباضة المتوقع ✨','من أهم أيام هذا الشهر.'],'':[t<c.from?'قبل الخصوبة':'بعد الإباضة',t<c.from?`باقي ${c.from-t} يوم على أيام الخصوبة.`:`باقي ${c.next-t} يوم على الدورة الجاية.`]};
+ let [a,b]=P[k];
+ if(late>=0){a=late?`متأخرة ${late} يوم`:'موعد الدورة اليوم';b='إذا ما نزلت، سوّي فحص حمل. وإذا نزلت سجّليها جوه.'}
+ $('phase').textContent=a;$('tip').textContent=b;
+ const col={p:'#e8838f',f:'#f0c34a',k:'#47b977',o:'#0f6b3a','':'#c98bb0'}[k],pc=Math.min(100,d/L*100);
+ $('ring').style.background=`conic-gradient(${col} ${pc}%,#f1e5ec 0)`;
+ const up=t>c.to?cycle(c.next):c;
+ $('win').textContent=`${fmt(up.from)} – ${fmt(up.to)}`;$('ovu').textContent=fmt(up.ov);
+ $('nxt').textContent=fmt(c.next);$('len').textContent=L+' يوم';
+ const v=new Date((view??t)*DAY),y=v.getUTCFullYear(),m=v.getUTCMonth(),first=Date.UTC(y,m,1)/DAY,count=Date.UTC(y,m+1,0)/DAY-first+1;
+ $('month').textContent=v.toLocaleDateString('ar-IQ',{month:'long',year:'numeric',timeZone:'UTC'});
+ let h=['أحد','اثنين','ثلاثا','أربعا','خميس','جمعة','سبت'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat(new Date(first*DAY).getUTCDay());
+ for(let i=0;i<count;i++){const n=first+i;h+=`<span class="${kind(n)} ${n==t?'t':''}">${i+1}</span>`}
+ $('cal').innerHTML=h;
+ $('folic').textContent=(S.folic||[]).includes(iso(t))?'✔ أخذتي الفوليك':'أخذتي حامض الفوليك؟';
+ $('hist').textContent='المسجل: '+S.starts.slice(-4).map(x=>fmt(num(x))).join('، ');
+}
+$('sDate').value='';$('nDate').max=iso(today());
+$('start').onclick=()=>{const d=$('sDate').value,len=+$('sLen').value,per=+$('sPer').value;if(!d||num(d)>today()||len<21||len>40||per<2||per>10)return alert('تأكدي من التاريخ والأرقام');S={starts:[d],len,per,lh:[],folic:[]};persist();draw()};
+$('add').onclick=()=>{const d=$('nDate').value;if(!d||num(d)>today()||S.starts.includes(d))return alert('اختاري تاريخ صحيح');S.starts.push(d);S.starts.sort();view=null;persist();draw()};
+$('undo').onclick=()=>{if(!confirm('حذف آخر دورة مسجلة؟'))return;S.starts.pop();if(!S.starts.length){S=null;try{localStorage.removeItem(KEY)}catch(e){}}else persist();draw()};
+$('folic').onclick=()=>{const d=iso(today());S.folic=S.folic.includes(d)?S.folic.filter(x=>x!=d):[...S.folic,d];persist();draw()};
+$('lh').onclick=()=>{if(!confirm('تسجيل شريط إيجابي اليوم؟ (إذا مسجل، راح ينحذف)'))return;const d=iso(today());S.lh=S.lh.includes(d)?S.lh.filter(x=>x!=d):[...S.lh,d];persist();draw()};
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+function shift(k){const v=new Date((view??today())*DAY);view=Date.UTC(v.getUTCFullYear(),v.getUTCMonth()+k,1)/DAY;draw()}
+function file(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$('ics').onclick=()=>{const L=length(),z=n=>iso(n).replaceAll('-','');let c=cycle(Math.max(today(),num(S.starts.at(-1)))),out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//taqweemi//AR'];
+ for(let i=0;i<3;i++){const s=c.start+i*L,ov=i?s+L-15:c.ov;for(const [n,title] of [[ov-4,'🌼 بداية الأيام المهمة'],[ov,'✨ يوم مهم'],[s+L,'🌸 موعد متوقع']]){if(n<today())continue;out.push('BEGIN:VEVENT',`UID:${n}-${i}@taqweemi`,`DTSTAMP:${z(today())}T000000Z`,`DTSTART;VALUE=DATE:${z(n)}`,`SUMMARY:${title}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير','TRIGGER:PT9H','END:VALARM','END:VEVENT')}}
+ out.push('END:VCALENDAR');file('taqweemi.ics',out.join('\r\n'),'text/calendar')};
+$('save').onclick=()=>file('taqweemi-backup.json',JSON.stringify(S),'application/json');
+$('load').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.starts)||!x.starts.length||!x.starts.every(d=>/^\d{4}-\d\d-\d\d$/.test(d)))throw 0;S={starts:x.starts,len:+x.len||28,per:+x.per||5,lh:x.lh||[],folic:x.folic||[]};persist();draw()}catch(err){alert('الملف غير صالح')}};
+let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('install').hidden=false});
+$('install').onclick=()=>ev&&ev.prompt();addEventListener('appinstalled',()=>$('install').hidden=true);
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;
+if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+document.addEventListener('visibilitychange',draw);draw();
+</script></body></html>

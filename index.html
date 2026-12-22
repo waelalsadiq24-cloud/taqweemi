@@ -5,50 +5,70 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a2e5c">
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fbf5f8;color:#2d1b27;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:40px}
-header{background:#7a2e5c;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;font-size:22px}h2{margin:0 0 10px;font-size:18px}
-main{max-width:520px;margin:auto;padding:12px;display:grid;gap:12px}
-.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #7a2e5c14}
-button,input,.file{font:inherit;border-radius:12px;padding:10px 14px;min-height:44px}
-input{border:1px solid #d9c3d0;width:100%;background:#fff;color:inherit}
-button,.file{border:0;background:#7a2e5c;color:#fff;cursor:pointer;display:inline-block;text-align:center}
-.soft{background:#f3e6ee;color:#5c1f44}#install{background:#e0b04a;color:#2d1b27}
-.ring{width:210px;height:210px;border-radius:50%;margin:6px auto;display:grid;place-items:center}
-.ring div{width:172px;height:172px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.big{font-size:52px;font-weight:800;line-height:1.1}.center{text-align:center}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:#f8eef4;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:20px}.stat small{display:block;font-size:13px;color:#6f5766;margin-top:4px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.cal span{border-radius:10px;padding:8px 0;background:#f7f2f5}.cal small{font-size:11px;color:#806b78}
-.cal .p{background:#f6c9cd}.cal .f{background:#ffe6a0}.cal .k{background:#bde8cb}.cal .o{background:#0f6b3a;color:#fff;font-weight:700}
-.cal .t{outline:3px solid #7a2e5c}
-.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+:root{--plum:#6d2451;--plum2:#9c3d72;--ink:#2b1724;--mut:#7d6674;--line:#f0e2ea;--gold:#e6b655}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 100% 0,#fbe3ee,transparent),radial-gradient(700px 500px at 0 40%,#efe6fb,transparent),#fcf8fa;min-height:100vh;color:var(--ink);font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:40px}
+header{background:linear-gradient(120deg,var(--plum),var(--plum2));color:#fff;padding:18px 20px 62px;border-radius:0 0 32px 32px}
+header div{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:24px;font-weight:800}header p{margin:0;opacity:.85;font-size:13px}
+h2{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--plum)}
+main{max-width:480px;margin:-44px auto 0;padding:0 14px;display:grid;gap:14px}
+#app{display:grid;gap:14px;align-content:start}.col{display:grid;gap:14px;align-content:start}
+@media(min-width:900px){main:has(#app:not([hidden])){max-width:980px}#app{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 10px 30px #6d245112}
+button,input,.file{font:inherit;border-radius:14px;padding:10px 14px;min-height:46px}
+input{border:1px solid #e3ccd9;width:100%;background:#fffafd;color:inherit}
+input:focus,button:focus-visible{outline:3px solid #c77aa5;outline-offset:1px}
+button,.file{border:0;background:linear-gradient(120deg,var(--plum),var(--plum2));color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-align:center}
+button:active{transform:scale(.98)}
+.soft{background:#f7ebf2;color:var(--plum)}#install{background:var(--gold);color:var(--ink)}
+label{display:block;margin-bottom:12px;font-weight:600}
+.ring{width:250px;height:250px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;position:relative}
+.ring>.in{width:204px;height:204px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 18px #6d24511f}
+.mark{position:absolute;inset:0;pointer-events:none}.mark:after{content:"";position:absolute;top:1px;left:50%;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;background:#fff;border:5px solid var(--plum);box-shadow:0 2px 8px #0004}
+.in span{color:var(--mut);font-size:14px}.in .big{font-size:62px;font-weight:800;line-height:1.15;color:var(--plum)}.in b{font-size:16px}
+.center{text-align:center}#tip{margin:0;background:#fbf1f6;border-radius:14px;padding:10px 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 8px 22px #6d24510f;color:var(--mut);font-size:14px;font-weight:600}
+.stat.wide{grid-column:1/-1}
+.stat b{display:block;font-size:21px;font-weight:800;color:var(--ink);margin-top:2px}
+.stat small{display:block;font-size:13px;font-weight:400;margin-top:6px;border-top:1px dashed #ead6e1;padding-top:6px}
+.ic{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal small{font-size:11px;color:var(--mut);font-weight:600}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-weight:600;font-size:15px}
+.cal .p{background:#f8cdd3;color:#8c1f33}.cal .f{background:#ffe8ab;color:#6b4c00}.cal .k{background:#c3ead1;color:#0d5230}.cal .o{background:#0f6b3a;color:#fff;box-shadow:0 4px 10px #0f6b3a55}
+.cal .t{box-shadow:0 0 0 3px var(--plum)}
+.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:13px;margin-top:14px;color:var(--mut)}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.date{direction:ltr;text-align:center}
+.note{font-size:13px;color:var(--mut)}
 [hidden]{display:none!important}
-</style></head><body>
-<header><h1>تقويمي 🌸</h1><button id="install" hidden>تثبيت التطبيق</button></header>
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap"></head><body>
+<header><div><div style="display:block;margin:0"><h1>تقويمي 🌸</h1><p>دليلج اليومي للدورة وأيام الخصوبة</p></div><button id="install" hidden>تثبيت التطبيق</button></div></header>
 <main>
 <div class="card" id="ios" hidden>للتثبيت على الآيفون: مشاركة ← إضافة إلى الشاشة الرئيسية</div>
 <section class="card" id="setup" hidden><h2>أهلاً بيج</h2>
 <p>أدخلي أول يوم من آخر دورة وطول دورتج.</p>
-<label>أول يوم نزول<input type="date" id="sDate"></label>
+<label>أول يوم نزول<input class="date" id="sDate" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10"></label>
 <label>طول الدورة (من أول يوم دورة إلى أول يوم اللي بعدها)<input type="number" id="sLen" value="28" min="21" max="40"></label>
 <label>أيام النزول<input type="number" id="sPer" value="5" min="2" max="10"></label>
 <p><button id="start">ابدئي</button></p></section>
-<div id="app" hidden>
-<section class="card center"><div class="ring" id="ring"><div><span>يوم الدورة</span><span class="big" id="day"></span><b id="phase"></b></div></div><p id="tip"></p></section>
-<div class="two"><div class="stat">أيام الخصوبة<b id="win"></b><small>الأيام اللي ممكن تسبب حمل، لأن الحيامن تعيش لحد 5 أيام</small></div><div class="stat">الإباضة المتوقعة<b id="ovu"></b><small>خروج البويضة من المبيض، وتعيش 12–24 ساعة</small></div><div class="stat">الدورة الجاية<b id="nxt"></b></div><div class="stat">طول الدورة المعتمد<b id="len"></b></div></div>
+<div id="app" hidden><div class="col">
+<section class="card center"><div class="ring" id="ring"><div class="in"><span>يوم الدورة</span><span class="big" id="day"></span><b id="phase"></b></div><div class="mark" id="mark"></div></div><p id="tip"></p></section>
+<div class="stats"><div class="stat wide"><i class="ic" style="background:#f0c34a"></i>أيام الخصوبة<b id="win"></b><small>الأيام اللي ممكن تسبب حمل، لأن الحيامن تعيش لحد 5 أيام</small></div><div class="stat wide"><i class="ic" style="background:#0f6b3a"></i>الإباضة المتوقعة<b id="ovu"></b><small>خروج البويضة من المبيض، وتعيش 12–24 ساعة</small></div><div class="stat"><i class="ic" style="background:#e8838f"></i>الدورة الجاية<b id="nxt"></b></div><div class="stat"><i class="ic" style="background:#9c3d72"></i>طول الدورة<b id="len"></b></div></div>
+</div><div class="col">
 <section class="card"><div class="row" style="align-items:center;margin-bottom:10px"><button class="soft" id="prev">‹ السابق</button><h2 class="center" id="month"></h2><button class="soft" id="next">التالي ›</button></div>
 <div class="cal" id="cal"></div>
 <div class="leg"><span><i style="background:#f6c9cd"></i>دورة</span><span><i style="background:#ffe6a0"></i>خصوبة</span><span><i style="background:#bde8cb"></i>ذروة</span><span><i style="background:#0f6b3a"></i>إباضة</span></div></section>
 <section class="card"><h2>اليوم</h2><div class="row"><button class="soft" id="folic"></button><button class="soft" id="lh">شريط الإباضة طلع إيجابي</button></div></section>
-<section class="card"><h2>بدأت دورة جديدة؟</h2><div class="row"><input type="date" id="nDate"><button id="add">سجّليها</button></div><p id="hist"></p><button class="soft" id="undo">حذف آخر تسجيل</button></section>
+<section class="card"><h2>بدأت دورة جديدة؟</h2><div class="row"><input class="date" id="nDate" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" aria-label="تاريخ أول يوم"><button id="add">سجّليها</button></div><p id="hist"></p><button class="soft" id="undo">حذف آخر تسجيل</button></section>
 <section class="card"><h2>تذكيرات ونسخة احتياطية</h2>
 <p>التذكيرات تنضاف لتقويم التلفون وتشتغل حتى لو البرنامج مسدود.</p>
 <div class="row"><button id="ics">إضافة التذكيرات</button><button class="soft" id="save">حفظ نسخة</button><label class="file soft">استرجاع<input type="file" id="load" accept=".json" hidden></label></div></section>
 <section class="card"><h2>مهم</h2><p>الأيام تقديرية وما تضمن الحمل، وما تنفع كوسيلة لمنع الحمل. شريط الإباضة أدق من الحساب. راجعي طبيبة إذا مرت سنة محاولة بدون حمل، أو صارت الدورة غير منتظمة، أو أكو ألم شديد. بياناتج تبقى على هذا الجهاز بس.</p></section>
-</div></main>
+</div></div></main>
 <script>
 const $=id=>document.getElementById(id),KEY='taqweemi',DAY=864e5;
 const num=s=>Date.UTC(...s.split('-').map((v,i)=>i==1?v-1:+v))/DAY;
@@ -75,22 +95,25 @@ function draw(){
  let [a,b]=P[k];
  if(late>=0){a=late?`متأخرة ${late} يوم`:'موعد الدورة اليوم';b='إذا ما نزلت، سوّي فحص حمل. وإذا نزلت سجّليها جوه.'}
  $('phase').textContent=a;$('tip').textContent=b;
- const col={p:'#e8838f',f:'#f0c34a',k:'#47b977',o:'#0f6b3a','':'#c98bb0'}[k],pc=Math.min(100,d/L*100);
- $('ring').style.background=`conic-gradient(${col} ${pc}%,#f1e5ec 0)`;
+ const C={p:'#ec8e9b',f:'#f5cb54',k:'#57c285',o:'#0f6b3a','':'#f1e4ec'},seg=[];
+ for(let i=0;i<L;i++)seg.push(`${C[kind(c.start+i)]} ${i/L*360}deg ${(i+1)/L*360}deg`);
+ $('ring').style.background=`conic-gradient(${seg.join(',')})`;
+ $('mark').style.transform=`rotate(${(Math.min(Math.max(d,1),L)-.5)/L*360}deg)`;
  const up=t>c.to?cycle(c.next):c;
  $('win').textContent=`من ${fmt(up.from)} إلى ${fmt(up.to)}`;$('ovu').textContent=fmt(up.ov);
  $('nxt').textContent=fmt(c.next);$('len').textContent=L+' يوم';
  const v=new Date((view??t)*DAY),y=v.getUTCFullYear(),m=v.getUTCMonth(),first=Date.UTC(y,m,1)/DAY,count=Date.UTC(y,m+1,0)/DAY-first+1;
  $('month').textContent=`${m+1}/${y}`;
- let h=['أحد','اثنين','ثلاثا','أربعا','خميس','جمعة','سبت'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat(new Date(first*DAY).getUTCDay());
+ let h=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat(new Date(first*DAY).getUTCDay());
  for(let i=0;i<count;i++){const n=first+i;h+=`<span class="${kind(n)} ${n==t?'t':''}">${i+1}</span>`}
  $('cal').innerHTML=h;
  $('folic').textContent=(S.folic||[]).includes(iso(t))?'✔ أخذتي الفوليك':'أخذتي حامض الفوليك؟';
  $('hist').textContent='المسجل: '+S.starts.slice(-4).map(x=>fmt(num(x))).join('، ');
 }
-$('sDate').value='';$('nDate').max=iso(today());
-$('start').onclick=()=>{const d=$('sDate').value,len=+$('sLen').value,per=+$('sPer').value;if(!d||num(d)>today()||len<21||len>40||per<2||per>10)return alert('تأكدي من التاريخ والأرقام');S={starts:[d],len,per,lh:[],folic:[]};persist();draw()};
-$('add').onclick=()=>{const d=$('nDate').value;if(!d||num(d)>today()||S.starts.includes(d))return alert('اختاري تاريخ صحيح');S.starts.push(d);S.starts.sort();view=null;persist();draw()};
+const read=id=>{const m=$(id).value.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)return'';const d=`${m[3]}-${m[2]}-${m[1]}`;return iso(num(d))===d?d:''};
+for(const id of['sDate','nDate'])$(id).oninput=e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;const x=e.target.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').slice(0,8);e.target.value=[x.slice(0,2),x.slice(2,4),x.slice(4)].filter(Boolean).join('/')};
+$('start').onclick=()=>{const d=read('sDate'),len=+$('sLen').value,per=+$('sPer').value;if(!d||num(d)>today()||len<21||len>40||per<2||per>10)return alert('تأكدي من التاريخ والأرقام');S={starts:[d],len,per,lh:[],folic:[]};persist();draw()};
+$('add').onclick=()=>{const d=read('nDate');if(!d||num(d)>today()||S.starts.includes(d))return alert('اختاري تاريخ صحيح');S.starts.push(d);S.starts.sort();$('nDate').value='';view=null;persist();draw()};
 $('undo').onclick=()=>{if(!confirm('حذف آخر دورة مسجلة؟'))return;S.starts.pop();if(!S.starts.length){S=null;try{localStorage.removeItem(KEY)}catch(e){}}else persist();draw()};
 $('folic').onclick=()=>{const d=iso(today());S.folic=S.folic.includes(d)?S.folic.filter(x=>x!=d):[...S.folic,d];persist();draw()};
 $('lh').onclick=()=>{if(!confirm('تسجيل شريط إيجابي اليوم؟ (إذا مسجل، راح ينحذف)'))return;const d=iso(today());S.lh=S.lh.includes(d)?S.lh.filter(x=>x!=d):[...S.lh,d];persist();draw()};

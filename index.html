@@ -54,7 +54,7 @@ const $=id=>document.getElementById(id),KEY='taqweemi',DAY=864e5;
 const num=s=>Date.UTC(...s.split('-').map((v,i)=>i==1?v-1:+v))/DAY;
 const iso=n=>new Date(n*DAY).toISOString().slice(0,10);
 const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY};
-const fmt=n=>new Date(n*DAY).toLocaleDateString('ar-IQ',{day:'numeric',month:'long',timeZone:'UTC'});
+const fmt=n=>'\u2066'+iso(n).split('-').reverse().join('/')+'\u2069';
 let S=null,view=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -78,10 +78,10 @@ function draw(){
  const col={p:'#e8838f',f:'#f0c34a',k:'#47b977',o:'#0f6b3a','':'#c98bb0'}[k],pc=Math.min(100,d/L*100);
  $('ring').style.background=`conic-gradient(${col} ${pc}%,#f1e5ec 0)`;
  const up=t>c.to?cycle(c.next):c;
- $('win').textContent=`${fmt(up.from)} – ${fmt(up.to)}`;$('ovu').textContent=fmt(up.ov);
+ $('win').textContent=`من ${fmt(up.from)} إلى ${fmt(up.to)}`;$('ovu').textContent=fmt(up.ov);
  $('nxt').textContent=fmt(c.next);$('len').textContent=L+' يوم';
  const v=new Date((view??t)*DAY),y=v.getUTCFullYear(),m=v.getUTCMonth(),first=Date.UTC(y,m,1)/DAY,count=Date.UTC(y,m+1,0)/DAY-first+1;
- $('month').textContent=v.toLocaleDateString('ar-IQ',{month:'long',year:'numeric',timeZone:'UTC'});
+ $('month').textContent=`${m+1}/${y}`;
  let h=['أحد','اثنين','ثلاثا','أربعا','خميس','جمعة','سبت'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat(new Date(first*DAY).getUTCDay());
  for(let i=0;i<count;i++){const n=first+i;h+=`<span class="${kind(n)} ${n==t?'t':''}">${i+1}</span>`}
  $('cal').innerHTML=h;

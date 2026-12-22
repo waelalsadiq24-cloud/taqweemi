@@ -82,13 +82,13 @@ function length(){const g=S.starts.slice(1).map((d,i)=>num(d)-num(S.starts[i])).
 function cycle(n){const L=length(),last=num(S.starts.at(-1));let start=last;
  if(n<last){const p=S.starts.map(num).filter(d=>d<=n);if(!p.length)return null;start=p.at(-1)}else start=last+Math.floor((n-last)/L)*L;
  let ov=start+L-15;const lh=(S.lh||[]).map(num).find(d=>d>=start&&d<start+L);if(lh!==undefined)ov=lh+1;
- return{start,L,ov,from:ov-4,to:ov+1,next:start+L}}
+ return{start,L,ov,from:ov-5,to:ov,next:start+L}}
 function kind(n){const c=cycle(n);if(!c)return'';if(n-c.start<S.per)return'p';if(n==c.ov)return'o';if(n>=c.ov-2&&n<=c.to)return'k';if(n>=c.from&&n<=c.to)return'f';return''}
 function draw(){
  $('setup').hidden=!!S;$('app').hidden=!S;if(!S)return;
  const t=today(),L=length(),last=num(S.starts.at(-1)),late=t-(last+L);
  let c=cycle(t)||cycle(last);
- if(late>=0){c={start:last,L,ov:last+L-15,from:last+L-19,to:last+L-14,next:last+L}}
+ if(late>=0){c={start:last,L,ov:last+L-15,from:last+L-20,to:last+L-15,next:last+L}}
  const d=t-c.start+1,k=late>=0?'':kind(t);
  $('day').textContent=Math.max(d,1);
  const P={p:['أيام الدورة','ارتاحي واشربي سوائل. استمري على حامض الفوليك.'],f:['بدأت الخصوبة 🌼','العلاقة يوم بعد يوم.'],k:['أيام الذروة 💚','أحسن وقت: كل يوم أو يوم بعد يوم.'],o:['يوم الإباضة المتوقع ✨','من أهم أيام هذا الشهر.'],'':[t<c.from?'قبل الخصوبة':'بعد الإباضة',t<c.from?`باقي ${c.from-t} يوم على أيام الخصوبة.`:`باقي ${c.next-t} يوم على الدورة الجاية.`]};
@@ -121,7 +121,7 @@ $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 function shift(k){const v=new Date((view??today())*DAY);view=Date.UTC(v.getUTCFullYear(),v.getUTCMonth()+k,1)/DAY;draw()}
 function file(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 $('ics').onclick=()=>{const L=length(),z=n=>iso(n).replaceAll('-','');let c=cycle(Math.max(today(),num(S.starts.at(-1)))),out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//taqweemi//AR'];
- for(let i=0;i<3;i++){const s=c.start+i*L,ov=i?s+L-15:c.ov;for(const [n,title] of [[ov-4,'🌼 بداية الأيام المهمة'],[ov,'✨ يوم مهم'],[s+L,'🌸 موعد متوقع']]){if(n<today())continue;out.push('BEGIN:VEVENT',`UID:${n}-${i}@taqweemi`,`DTSTAMP:${z(today())}T000000Z`,`DTSTART;VALUE=DATE:${z(n)}`,`SUMMARY:${title}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير','TRIGGER:PT9H','END:VALARM','END:VEVENT')}}
+ for(let i=0;i<3;i++){const s=c.start+i*L,ov=i?s+L-15:c.ov;for(const [n,title] of [[ov-5,'🌼 بداية الأيام المهمة'],[ov,'✨ يوم مهم'],[s+L,'🌸 موعد متوقع']]){if(n<today())continue;out.push('BEGIN:VEVENT',`UID:${n}-${i}@taqweemi`,`DTSTAMP:${z(today())}T000000Z`,`DTSTART;VALUE=DATE:${z(n)}`,`SUMMARY:${title}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير','TRIGGER:PT9H','END:VALARM','END:VEVENT')}}
  out.push('END:VCALENDAR');file('taqweemi.ics',out.join('\r\n'),'text/calendar')};
 $('save').onclick=()=>file('taqweemi-backup.json',JSON.stringify(S),'application/json');
 $('load').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.starts)||!x.starts.length||!x.starts.every(d=>/^\d{4}-\d\d-\d\d$/.test(d)))throw 0;S={starts:x.starts,len:+x.len||28,per:+x.per||5,lh:x.lh||[],folic:x.folic||[]};persist();draw()}catch(err){alert('الملف غير صالح')}};

@@ -18,6 +18,9 @@ main{max-width:480px;margin:-44px auto 0;padding:0 14px;display:grid;gap:14px}
 body{padding-bottom:100px}
 #tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #6d245114;max-width:560px;margin:auto;border-radius:22px 22px 0 0}
 #tabs button{background:none;color:var(--mut);flex-direction:column;font-size:20px;padding:4px;line-height:1.3}#tabs button span{font-size:12px}#tabs button[aria-selected=true]{background:#f7ebf2;color:var(--plum)}
+#avatar{float:left;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px #0003}
+#preview{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:4px solid #f7ebf2}
+#avatar[hidden],#preview[hidden]{display:none}
 .med{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px}.med div{flex:1}.med small{display:block;color:var(--mut)}
 .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 10px 30px #6d245112}
 button,input,.file{font:inherit;border-radius:14px;padding:10px 14px;min-height:46px}
@@ -60,7 +63,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);padding:8px 0}
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap"></head><body>
-<header><div><div style="display:block;margin:0"><h1>تقويمي 🌸</h1><p>دليلج اليومي للدورة وأيام الخصوبة</p></div><button id="install" hidden>تثبيت التطبيق</button></div></header>
+<header><img id="avatar" alt="صورتج" hidden><div><div style="display:block;margin:0"><h1>تقويمي 🌸</h1><p>دليلج اليومي للدورة وأيام الخصوبة</p></div><button id="install" hidden>تثبيت التطبيق</button></div></header>
 <main>
 <div class="card" id="ios" hidden>للتثبيت على الآيفون: مشاركة ← إضافة إلى الشاشة الرئيسية</div>
 <section class="card" id="setup" hidden><h2>أهلاً بيج</h2>
@@ -110,6 +113,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--plum);padding:8px 0}
 <section class="card"><div class="warn">لا تاخذين أي دواء، حتى المسكنات، بدون ما تسألين طبيبة أو صيدلاني، لأنج ممكن تكونين حامل.</div></section>
 </div>
 <div class="pane col" id="t-more" hidden>
+<section class="card"><h2>صورتج الشخصية</h2><p class="note">تبقى بتلفونج بس، وما تنرفع لأي مكان.</p><img id="preview" alt="صورتج" hidden><input type="file" id="pFile" accept="image/*" hidden><div class="row"><button id="pPick">اختيار صورة</button><button class="soft" id="pDel" hidden>حذف الصورة</button></div></section>
 <section class="card"><h2>تذكيرات ونسخة احتياطية</h2>
 <p>التذكيرات تنضاف لتقويم التلفون وتشتغل حتى لو البرنامج مسدود.</p>
 <div class="row"><button id="ics">إضافة التذكيرات</button><button class="soft" id="save">حفظ نسخة</button><label class="file soft">استرجاع<input type="file" id="load" accept=".json" hidden></label></div></section>
@@ -185,6 +189,14 @@ $('mAdd').onclick=()=>{const name=$('mName').value.trim();if(!name)return alert(
 $('mIcs').onclick=()=>{const list=myMeds().filter(m=>m.time);if(!list.length)return alert('أضيفي علاج ووقته أول');const day=iso(today()).replaceAll('-',''),esc=x=>x.replace(/[\\;,]/g,'\\$&').replace(/[\r\n]+/g,' ');
  const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//taqweemi//AR'];for(const m of list)out.push('BEGIN:VEVENT',`UID:med-${m.id}@taqweemi`,`DTSTAMP:${day}T000000Z`,`DTSTART:${day}T${m.time.replace(':','')}00`,'DURATION:PT5M','RRULE:FREQ=DAILY;COUNT=30',`SUMMARY:💊 ${esc(m.name)}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير','TRIGGER:PT0S','END:VALARM','END:VEVENT');
  out.push('END:VCALENDAR');file('taqweemi-meds.ics',out.join('\r\n'),'text/calendar')};
+const PKEY='taqweemi-photo';
+function photo(){let u='';try{u=localStorage.getItem(PKEY)||''}catch(e){}if(!u.startsWith('data:image/'))u='';for(const id of ['avatar','preview']){$(id).hidden=!u;if(u)$(id).src=u;else $(id).removeAttribute('src')}$('pDel').hidden=!u}
+$('pPick').onclick=()=>$('pFile').click();
+$('pFile').onchange=()=>{const f=$('pFile').files[0];$('pFile').value='';if(!f)return;const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=320;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,320,320);URL.revokeObjectURL(url);try{localStorage.setItem(PKEY,c.toDataURL('image/jpeg',.85))}catch(e){alert('ما انحفظت الصورة')}photo()};
+ img.onerror=()=>{URL.revokeObjectURL(url);alert('ما گدرت أفتح هالصورة، جربي غيرها')};img.src=url};
+$('pDel').onclick=()=>{try{localStorage.removeItem(PKEY)}catch(e){}photo()};
+photo();
 function draw(){
  $('setup').hidden=!!S;$('app').hidden=$('tabs').hidden=!S;if(!S)return;
  const pg=!!S.preg;$('preg').hidden=!pg;$('preBox').hidden=pg;$('inPreg').hidden=!pg;for(const x of document.querySelectorAll('.cyc'))x.hidden=pg;$('ics').hidden=pg;tabs();meds();
@@ -221,7 +233,7 @@ const read=id=>{const m=$(id).value.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)ret
 for(const id of['sDate','nDate'])$(id).oninput=e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;const x=e.target.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').slice(0,8);e.target.value=[x.slice(0,2),x.slice(2,4),x.slice(4)].filter(Boolean).join('/')};
 $('start').onclick=()=>{const d=read('sDate'),len=+$('sLen').value,per=+$('sPer').value;if(!d||num(d)>today()||len<21||len>40||per<2||per>10)return alert('تأكدي من التاريخ والأرقام');tab='cycle';S={starts:[d],len,per,lh:[],folic:[],log:{}};persist();draw()};
 $('add').onclick=()=>{const d=read('nDate');if(!d||num(d)>today()||S.starts.includes(d))return alert('اختاري تاريخ صحيح');S.starts.push(d);S.starts.sort();$('nDate').value='';view=null;persist();draw()};
-$('reset').onclick=()=>{if(!confirm('راح تنمسح كل التسجيلات وتبدين من جديد. متأكدة؟'))return;S=null;view=null;shown='';try{localStorage.removeItem(KEY)}catch(e){}$('sDate').value='';draw();scrollTo(0,0)};
+$('reset').onclick=()=>{if(!confirm('راح تنمسح كل التسجيلات وتبدين من جديد. متأكدة؟'))return;S=null;view=null;shown='';try{localStorage.removeItem(KEY);localStorage.removeItem(PKEY)}catch(e){}photo();$('sDate').value='';draw();scrollTo(0,0)};
 $('undo').onclick=()=>{if(!confirm('حذف آخر دورة مسجلة؟'))return;S.starts.pop();if(!S.starts.length){S=null;try{localStorage.removeItem(KEY)}catch(e){}}else persist();draw()};
 $('folic').onclick=()=>{const d=iso(today());S.folic=S.folic.includes(d)?S.folic.filter(x=>x!=d):[...S.folic,d];persist();draw()};
 $('saveDay').onclick=()=>{const d=iso(today()),t=$('temp').value?+$('temp').value:0;if(t&&(t<35||t>39))return alert('تأكدي من الحرارة');

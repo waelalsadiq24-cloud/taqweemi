@@ -52,9 +52,11 @@ label{display:block;margin-bottom:12px;font-weight:600}
 .stat b{display:block;font-size:21px;font-weight:800;color:var(--ink);margin-top:2px}
 .stat small{display:block;font-size:13px;font-weight:400;margin-top:6px;border-top:1px dashed #ead6e1;padding-top:6px}
 .ic{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal small{font-size:11px;color:var(--mut);font-weight:600}
-.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-weight:600;font-size:15px}
+.cal span{min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:17px;line-height:1.3}
+.cal span small{font-size:10px;font-weight:600;color:inherit;white-space:nowrap}
+.cal .p,.cal .f,.cal .k,.cal .o{border-color:transparent}
 .cal .p{background:#f8cdd3;color:#8c1f33}.cal .f{background:#ffe8ab;color:#6b4c00}.cal .k{background:#c3ead1;color:#0d5230}.cal .o{background:#0f6b3a;color:#fff;box-shadow:0 4px 10px #0f6b3a55}
 .cal .t{box-shadow:0 0 0 3px var(--plum)}
 .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:13px;margin-top:14px;color:var(--mut)}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px}
@@ -239,7 +241,7 @@ function draw(){
  const v=new Date((view??t)*DAY),y=v.getUTCFullYear(),m=v.getUTCMonth(),first=Date.UTC(y,m,1)/DAY,count=Date.UTC(y,m+1,0)/DAY-first+1;
  $('month').textContent=`${m+1}/${y}`;
  let h=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat(new Date(first*DAY).getUTCDay());
- for(let i=0;i<count;i++){const n=first+i;h+=`<span class="${kind(n)} ${n==t?'t':''}">${i+1}</span>`}
+ for(let i=0;i<count;i++){const n=first+i;h+=`<span class="${kind(n)} ${n==t?'t':''}">${i+1}<small>${{p:'دم',f:'خصوبة',k:'ذروة',o:'إباضة'}[kind(n)]||'&nbsp;'}</small></span>`}
  $('cal').innerHTML=h;
  $('hist').textContent='المسجل: '+S.starts.slice(-4).map(x=>fmt(num(x))).join('، ');
 }
@@ -275,4 +277,52 @@ $('install').onclick=()=>ev&&ev.prompt();addEventListener('appinstalled',()=>$('
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;
 if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
 document.addEventListener('visibilitychange',draw);draw();
-</script></body></html>
+</script><div id="ny" role="dialog" aria-label="تهنئة رأس السنة" hidden><div class="nyBox">
+<div class="nyYear">2027</div>
+<h2>كل عام وانتي بيتي</h2>
+<div class="nyLine">❤</div>
+<p class="nyHi">شهودتي</p>
+<p>هاي أول سنة تبدأ وانتي مو بس ويايه<br>انتي صرتي مني</p>
+<p>انطوت صفحة هاي السنة بخيرها وتعبها<br>بس حبج ما ينطوي<br>هو أول سطر بسجل السنة الجاية</p>
+<p>قبلج جانت السنين تمر<br>ووياج صرت أريدها تطول</p>
+<p>وجودج بحياتي نور بالظلام<br>وماي بالصحرة، ونجمة بالسما</p>
+<p>ما أوعدج بسنة بلا تعب<br>بس أوعدج ما تتعبين بيها وحدج<br>وأختارج كل يوم من جديد</p>
+<p>وإذا سألوني شنو أحلى شي صار إلي<br>أگول اليوم اللي صار اسمج يم اسمي</p>
+<p>يارب احفظها إلي، وديم حبها<br>وحقق كل أمنياتها وأحلامها</p>
+<p class="nyEnd">كل عام وانتي حبيبتي<br>وأول أمنياتي وآخرها</p>
+<p class="nySign">حبيبج وائل</p>
+<ul id="nyDates"></ul><button id="nyOpen">اضغطي هنا ❤️</button></div>
+<div id="nyPhoto" hidden><div class="fw" aria-hidden="true"><svg viewBox="0 0 390 130" width="100%" stroke-width="1.6" stroke-linecap="round"><path d="M66.4 62.0L93.0 62.0" stroke="#f3cf7a"/><circle cx="98.0" cy="62.0" r="1.5" fill="#f3cf7a"/><path d="M65.5 66.4L79.6 72.2" stroke="#f3cf7a"/><circle cx="84.2" cy="74.1" r="1.5" fill="#f3cf7a"/><path d="M63.1 70.1L81.9 88.9" stroke="#f3cf7a"/><circle cx="85.4" cy="92.4" r="1.5" fill="#f3cf7a"/><path d="M59.4 72.5L65.2 86.6" stroke="#f3cf7a"/><circle cx="67.1" cy="91.2" r="1.5" fill="#f3cf7a"/><path d="M55.0 73.4L55.0 100.0" stroke="#f3cf7a"/><circle cx="55.0" cy="105.0" r="1.5" fill="#f3cf7a"/><path d="M50.6 72.5L44.8 86.6" stroke="#f3cf7a"/><circle cx="42.9" cy="91.2" r="1.5" fill="#f3cf7a"/><path d="M46.9 70.1L28.1 88.9" stroke="#f3cf7a"/><circle cx="24.6" cy="92.4" r="1.5" fill="#f3cf7a"/><path d="M44.5 66.4L30.4 72.2" stroke="#f3cf7a"/><circle cx="25.8" cy="74.1" r="1.5" fill="#f3cf7a"/><path d="M43.6 62.0L17.0 62.0" stroke="#f3cf7a"/><circle cx="12.0" cy="62.0" r="1.5" fill="#f3cf7a"/><path d="M44.5 57.6L30.4 51.8" stroke="#f3cf7a"/><circle cx="25.8" cy="49.9" r="1.5" fill="#f3cf7a"/><path d="M46.9 53.9L28.1 35.1" stroke="#f3cf7a"/><circle cx="24.6" cy="31.6" r="1.5" fill="#f3cf7a"/><path d="M50.6 51.5L44.8 37.4" stroke="#f3cf7a"/><circle cx="42.9" cy="32.8" r="1.5" fill="#f3cf7a"/><path d="M55.0 50.6L55.0 24.0" stroke="#f3cf7a"/><circle cx="55.0" cy="19.0" r="1.5" fill="#f3cf7a"/><path d="M59.4 51.5L65.2 37.4" stroke="#f3cf7a"/><circle cx="67.1" cy="32.8" r="1.5" fill="#f3cf7a"/><path d="M63.1 53.9L81.9 35.1" stroke="#f3cf7a"/><circle cx="85.4" cy="31.6" r="1.5" fill="#f3cf7a"/><path d="M65.5 57.6L79.6 51.8" stroke="#f3cf7a"/><circle cx="84.2" cy="49.9" r="1.5" fill="#f3cf7a"/><path d="M344.6 52.0L367.0 52.0" stroke="#ff9ec0"/><circle cx="372.0" cy="52.0" r="1.5" fill="#ff9ec0"/><path d="M343.9 55.7L355.7 60.6" stroke="#ff9ec0"/><circle cx="360.3" cy="62.5" r="1.5" fill="#ff9ec0"/><path d="M341.8 58.8L357.6 74.6" stroke="#ff9ec0"/><circle cx="361.2" cy="78.2" r="1.5" fill="#ff9ec0"/><path d="M338.7 60.9L343.6 72.7" stroke="#ff9ec0"/><circle cx="345.5" cy="77.3" r="1.5" fill="#ff9ec0"/><path d="M335.0 61.6L335.0 84.0" stroke="#ff9ec0"/><circle cx="335.0" cy="89.0" r="1.5" fill="#ff9ec0"/><path d="M331.3 60.9L326.4 72.7" stroke="#ff9ec0"/><circle cx="324.5" cy="77.3" r="1.5" fill="#ff9ec0"/><path d="M328.2 58.8L312.4 74.6" stroke="#ff9ec0"/><circle cx="308.8" cy="78.2" r="1.5" fill="#ff9ec0"/><path d="M326.1 55.7L314.3 60.6" stroke="#ff9ec0"/><circle cx="309.7" cy="62.5" r="1.5" fill="#ff9ec0"/><path d="M325.4 52.0L303.0 52.0" stroke="#ff9ec0"/><circle cx="298.0" cy="52.0" r="1.5" fill="#ff9ec0"/><path d="M326.1 48.3L314.3 43.4" stroke="#ff9ec0"/><circle cx="309.7" cy="41.5" r="1.5" fill="#ff9ec0"/><path d="M328.2 45.2L312.4 29.4" stroke="#ff9ec0"/><circle cx="308.8" cy="25.8" r="1.5" fill="#ff9ec0"/><path d="M331.3 43.1L326.4 31.3" stroke="#ff9ec0"/><circle cx="324.5" cy="26.7" r="1.5" fill="#ff9ec0"/><path d="M335.0 42.4L335.0 20.0" stroke="#ff9ec0"/><circle cx="335.0" cy="15.0" r="1.5" fill="#ff9ec0"/><path d="M338.7 43.1L343.6 31.3" stroke="#ff9ec0"/><circle cx="345.5" cy="26.7" r="1.5" fill="#ff9ec0"/><path d="M341.8 45.2L357.6 29.4" stroke="#ff9ec0"/><circle cx="361.2" cy="25.8" r="1.5" fill="#ff9ec0"/><path d="M343.9 48.3L355.7 43.4" stroke="#ff9ec0"/><circle cx="360.3" cy="41.5" r="1.5" fill="#ff9ec0"/><path d="M104.5 22.0L115.0 22.0" stroke="#fff"/><circle cx="120.0" cy="22.0" r="1.5" fill="#fff"/><path d="M104.2 23.7L109.7 26.0" stroke="#fff"/><circle cx="114.3" cy="27.9" r="1.5" fill="#fff"/><path d="M103.2 25.2L110.6 32.6" stroke="#fff"/><circle cx="114.1" cy="36.1" r="1.5" fill="#fff"/><path d="M101.7 26.2L104.0 31.7" stroke="#fff"/><circle cx="105.9" cy="36.3" r="1.5" fill="#fff"/><path d="M100.0 26.5L100.0 37.0" stroke="#fff"/><circle cx="100.0" cy="42.0" r="1.5" fill="#fff"/><path d="M98.3 26.2L96.0 31.7" stroke="#fff"/><circle cx="94.1" cy="36.3" r="1.5" fill="#fff"/><path d="M96.8 25.2L89.4 32.6" stroke="#fff"/><circle cx="85.9" cy="36.1" r="1.5" fill="#fff"/><path d="M95.8 23.7L90.3 26.0" stroke="#fff"/><circle cx="85.7" cy="27.9" r="1.5" fill="#fff"/><path d="M95.5 22.0L85.0 22.0" stroke="#fff"/><circle cx="80.0" cy="22.0" r="1.5" fill="#fff"/><path d="M95.8 20.3L90.3 18.0" stroke="#fff"/><circle cx="85.7" cy="16.1" r="1.5" fill="#fff"/><path d="M96.8 18.8L89.4 11.4" stroke="#fff"/><circle cx="85.9" cy="7.9" r="1.5" fill="#fff"/><path d="M98.3 17.8L96.0 12.3" stroke="#fff"/><circle cx="94.1" cy="7.7" r="1.5" fill="#fff"/><path d="M100.0 17.5L100.0 7.0" stroke="#fff"/><circle cx="100.0" cy="2.0" r="1.5" fill="#fff"/><path d="M101.7 17.8L104.0 12.3" stroke="#fff"/><circle cx="105.9" cy="7.7" r="1.5" fill="#fff"/><path d="M103.2 18.8L110.6 11.4" stroke="#fff"/><circle cx="114.1" cy="7.9" r="1.5" fill="#fff"/><path d="M104.2 20.3L109.7 18.0" stroke="#fff"/><circle cx="114.3" cy="16.1" r="1.5" fill="#fff"/><path d="M304.8 108.0L316.0 108.0" stroke="#f8e3a0"/><circle cx="321.0" cy="108.0" r="1.5" fill="#f8e3a0"/><path d="M304.4 109.8L310.3 112.3" stroke="#f8e3a0"/><circle cx="315.0" cy="114.2" r="1.5" fill="#f8e3a0"/><path d="M303.4 111.4L311.3 119.3" stroke="#f8e3a0"/><circle cx="314.8" cy="122.8" r="1.5" fill="#f8e3a0"/><path d="M301.8 112.4L304.3 118.3" stroke="#f8e3a0"/><circle cx="306.2" cy="123.0" r="1.5" fill="#f8e3a0"/><path d="M300.0 112.8L300.0 124.0" stroke="#f8e3a0"/><circle cx="300.0" cy="129.0" r="1.5" fill="#f8e3a0"/><path d="M298.2 112.4L295.7 118.3" stroke="#f8e3a0"/><circle cx="293.8" cy="123.0" r="1.5" fill="#f8e3a0"/><path d="M296.6 111.4L288.7 119.3" stroke="#f8e3a0"/><circle cx="285.2" cy="122.8" r="1.5" fill="#f8e3a0"/><path d="M295.6 109.8L289.7 112.3" stroke="#f8e3a0"/><circle cx="285.0" cy="114.2" r="1.5" fill="#f8e3a0"/><path d="M295.2 108.0L284.0 108.0" stroke="#f8e3a0"/><circle cx="279.0" cy="108.0" r="1.5" fill="#f8e3a0"/><path d="M295.6 106.2L289.7 103.7" stroke="#f8e3a0"/><circle cx="285.0" cy="101.8" r="1.5" fill="#f8e3a0"/><path d="M296.6 104.6L288.7 96.7" stroke="#f8e3a0"/><circle cx="285.2" cy="93.2" r="1.5" fill="#f8e3a0"/><path d="M298.2 103.6L295.7 97.7" stroke="#f8e3a0"/><circle cx="293.8" cy="93.0" r="1.5" fill="#f8e3a0"/><path d="M300.0 103.2L300.0 92.0" stroke="#f8e3a0"/><circle cx="300.0" cy="87.0" r="1.5" fill="#f8e3a0"/><path d="M301.8 103.6L304.3 97.7" stroke="#f8e3a0"/><circle cx="306.2" cy="93.0" r="1.5" fill="#f8e3a0"/><path d="M303.4 104.6L311.3 96.7" stroke="#f8e3a0"/><circle cx="314.8" cy="93.2" r="1.5" fill="#f8e3a0"/><path d="M304.4 106.2L310.3 103.7" stroke="#f8e3a0"/><circle cx="315.0" cy="101.8" r="1.5" fill="#f8e3a0"/></svg></div><div class="nyYear">✦ 2027 ✦</div><div class="nyFrame"><img id="nyImg" alt="صورتنا"></div><div class="nyOrn">❦</div><h2>أول سنة سوا</h2><p class="nyNames">وائل <span>❤</span> شهودتي</p><p>وعقبال العمر كله سوا ❤</p><button id="nyClose">وانتي بخير ❤️</button></div></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>#ny{position:fixed;inset:0;z-index:99;display:flex;padding:14px;overflow:auto;background:radial-gradient(circle at 50% 0,#7a2e5c,#2a0b22 75%)}
+#ny .nyBox{margin:auto;max-width:400px;width:100%;text-align:center;font-family:"Amiri",serif;color:#4a1a39;background:#fffaf3;border-radius:28px;padding:20px 18px;border:1px solid #e6b655;box-shadow:inset 0 0 0 6px #fffaf3,inset 0 0 0 7px #e6b655,0 20px 50px #0008}
+#ny .nyYear{color:#b88a2e;letter-spacing:8px;font-size:15px}
+#ny h2{font-family:inherit;font-size:31px;margin:0;color:#6d2451;line-height:1.5}
+#ny .nyLine{display:flex;align-items:center;gap:10px;justify-content:center;color:#b3264f;margin:0 0 4px}#ny .nyLine:before,#ny .nyLine:after{content:"";width:60px;height:1px;background:#e6b655}
+#ny p{margin:0 0 10px;font-size:18px;line-height:1.65}#ny .nyHi{font-size:23px;font-weight:700;margin:0 0 4px}
+#ny .nyEnd{font-size:21px;font-weight:700;color:#b3264f;margin-top:14px}
+#ny .nySign{font-size:24px;font-weight:700;color:#b88a2e;margin:6px 0 12px}#ny #nyPhoto{margin:auto;width:100%;max-width:400px;text-align:center;font-family:"Amiri",serif;color:#fff}#nyPhoto>:not(.fw){position:relative;z-index:1}#nyPhoto .nyYear{color:#f3cf7a;font-size:20px;letter-spacing:8px}#nyPhoto .nyFrame{margin:12px auto 8px;padding:7px;border-radius:200px 200px 18px 18px;background:linear-gradient(135deg,#8a6420,#f8e3a0,#b88a2e,#f8e3a0,#8a6420);box-shadow:0 0 40px #e6b65566;outline:1.5px solid #e6b655;outline-offset:7px;width:fit-content;max-width:calc(100% - 16px)}#nyPhoto img{display:block;max-width:100%;max-height:60vh;border-radius:194px 194px 12px 12px}#nyPhoto .nyOrn{color:#e6b655;font-size:30px;line-height:1;margin-top:18px}#ny #nyPhoto h2{color:#f8e3a0;font-size:40px}#ny #nyPhoto p{font-size:19px}#ny #nyPhoto .nyNames{font-size:22px;color:#f8e3a0;margin:0}.nyNames span{color:#ff9ec0;margin:0 8px}#nyPhoto button{background:#fffaf3;color:#6d2451}
+#nyPhoto .fw{position:fixed;inset:0 0 auto;max-width:430px;margin:auto;pointer-events:none}
+#ny{padding:8px}#ny .nyBox{padding:12px 16px 14px}#ny .nyBox p{line-height:1.45;margin-bottom:6px}#ny .nyBox h2{font-size:27px;line-height:1.3}#ny .nyBox .nySign{margin:0 0 6px}#ny .nyBox .nyEnd{margin-top:6px}#ny .nyBox button{min-height:42px}#nyPhoto img{max-height:calc(100vh - 340px)}
+#ny ul{list-style:none;padding:0;margin:0}#ny button{font-family:inherit;font-size:18px;border-radius:99px;padding:6px 30px}</style>
+<script>
+(()=>{
+const $n=id=>document.getElementById(id),box=$n('ny');
+const AT=new Date(2027,0,1),END=new Date(2027,0,8),PK='taqweemi-ny2027-first',HOURS=10*36e5;
+let first=0,gone=false;try{first=+localStorage.getItem(PK)||0}catch(e){}
+const message=()=>{box.querySelector('.nyBox').hidden=false;$n('nyPhoto').hidden=true;box.scrollTop=0};
+const fit=()=>{const c=box.querySelector('.nyBox');if(box.hidden||c.hidden)return;c.style.zoom=1;const k=(box.clientHeight-18)/c.offsetHeight;if(k<1)c.style.zoom=k};
+function show(){const n=Date.now();
+if(first&&n-first>=HOURS){box.hidden=true;if(!gone){gone=true;$n('nyImg').removeAttribute('src');if(window.caches)caches.keys().then(k=>k.forEach(x=>caches.open(x).then(c=>c.keys().then(r=>r.forEach(q=>q.url.endsWith('/ny.jpg')&&c.delete(q))))))}return}
+if(!first){if(n<AT||n>=END)return;first=n;try{localStorage.setItem(PK,first)}catch(e){}}
+if(box.hidden){message();box.hidden=false;fit()}}
+$n('nyOpen').onclick=()=>{$n('nyImg').src='ny.jpg';box.querySelector('.nyBox').hidden=true;$n('nyPhoto').hidden=false;box.scrollTop=0};
+let closed=false;
+$n('nyClose').onclick=()=>{box.hidden=true;closed=true};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){closed=false;show()}});
+addEventListener('resize',fit);
+const tick=()=>{if(!closed||(first&&Date.now()-first>=HOURS))show();fit()};
+tick();setInterval(tick,1000);
+})();
+</script>
+</body></html>
